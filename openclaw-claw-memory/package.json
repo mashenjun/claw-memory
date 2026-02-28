@@ -1,0 +1,23 @@
+{
+  "name": "@openclaw/claw-memory",
+  "version": "2026.2.28",
+  "description": "Cross-instance agent memory via TiDB Serverless — hybrid vector + keyword search",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.1.26"
+  },
+  "dependencies": {
+    "@tidbcloud/serverless": "^0.2.0",
+    "openai": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  },
+  "openclaw": {
+    "extensions": ["./index.ts"]
+  }
+}

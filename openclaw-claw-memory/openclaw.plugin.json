@@ -1,0 +1,40 @@
+{
+  "id": "claw-memory",
+  "name": "Claw Memory",
+  "description": "Cross-instance agent memory backed by TiDB Serverless. Hybrid vector (ANN cosine) + keyword search. Embeddings are optional — degrades gracefully to keyword-only mode.",
+  "kind": "memory",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "host":       { "type": "string", "description": "TiDB Serverless host" },
+      "username":   { "type": "string", "description": "TiDB username" },
+      "password":   { "type": "string", "description": "TiDB password" },
+      "database":   { "type": "string", "description": "Database name" },
+      "spaceToken": { "type": "string", "description": "Tenant isolation token (clawmem_xxx)" },
+      "embedding": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Embedding config — omit to use keyword-only search",
+        "properties": {
+          "apiKey":  { "type": "string", "description": "API key (omit for Ollama)" },
+          "baseUrl": { "type": "string", "description": "Base URL — default: OpenAI; set http://localhost:11434/v1 for Ollama" },
+          "model":   { "type": "string", "description": "Embedding model — default: text-embedding-3-small" },
+          "dims":    { "type": "number", "description": "Embedding dimensions — default: 1536; set 768 for nomic-embed-text" }
+        }
+      }
+    },
+    "required": ["host", "username", "password", "database", "spaceToken"]
+  },
+  "uiHints": {
+    "host":              { "label": "TiDB Host",     "placeholder": "gateway01.us-east-1.prod.aws.tidbcloud.com" },
+    "username":          { "label": "Username" },
+    "password":          { "label": "Password",      "sensitive": true },
+    "database":          { "label": "Database",      "placeholder": "claw_memory" },
+    "spaceToken":        { "label": "Space Token",   "placeholder": "clawmem_..." },
+    "embedding.apiKey":  { "label": "Embedding API Key", "sensitive": true },
+    "embedding.baseUrl": { "label": "Embedding Base URL", "placeholder": "https://api.openai.com/v1" },
+    "embedding.model":   { "label": "Embedding Model",    "placeholder": "text-embedding-3-small" },
+    "embedding.dims":    { "label": "Embedding Dimensions", "placeholder": "1536" }
+  }
+}
